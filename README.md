@@ -9,8 +9,10 @@ Next.js frontend, FastAPI backend, a Gemini vision pipeline that falls back to a
 clearly-labelled mock when no API key is set — so the whole thing runs with zero
 credentials.
 
-> Want a look first? Open `ui_preview.html` in any browser, or run it locally
-> (below). To deploy a public version, see [Deploy](#deploy).
+> Live at [iso-mto-web.onrender.com](https://iso-mto-web.onrender.com)
+
+<!-- > Want a look first? Open `ui_preview.html` in any browser, or run it locally
+> (below). To deploy a public version, see [Deploy](#deploy). -->
 
 ## What it does
 
@@ -83,7 +85,7 @@ Full JSON schema, the exact system prompt, and the unit logic are in
 [`TECHNICAL_DOCUMENTATION.md`](TECHNICAL_DOCUMENTATION.md). Design decisions and
 trade-offs are in [`LOGBOOK.md`](LOGBOOK.md).
 
-## Deploy
+<!-- ## Deploy
 
 Free, one platform, one click: a [Render](https://render.com) blueprint
 (`render.yaml`) stands up both the API and the web app.
@@ -98,7 +100,7 @@ If Render appends a suffix to a service name, update `CORS_ORIGINS` (API) and
 `NEXT_PUBLIC_API_BASE` (web) to the real URLs and redeploy.
 
 Prefer Vercel for the frontend? Import the repo with root `frontend` and set
-`NEXT_PUBLIC_API_BASE` to your API URL — it auto-detects Next.js.
+`NEXT_PUBLIC_API_BASE` to your API URL — it auto-detects Next.js. -->
 
 ## Configuration
 
