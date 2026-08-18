@@ -1,0 +1,4 @@
+# Optional: only needed to run the live Gemini pipeline (a real GEMINI_API_KEY).
+# Kept out of the core requirements because it pulls grpcio, a slow source build
+# on some setups. The app runs the mock pipeline fine without this.
+google-generativeai>=0.8.0

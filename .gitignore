@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+
+# Node / Next
+node_modules/
+.next/
+out/
+dist/
+npm-debug.log*
+
+# Env & secrets (never commit real keys)
+.env
+.env.local
+*.local
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Runtime job storage
+backend/.jobs/
+
+# Archives and build bundles
+*.zip
+
+# Stray temp files from the workspace
+ziKx23PG
+zijL7TfQ
+_view_pathnovo.png
