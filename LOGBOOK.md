@@ -85,12 +85,21 @@ it already rasterizes in preprocessing and serves it at
 `GET /api/mto/{job_id}/image`; the preview shows it for every input type. The
 reviewer sees the exact image the pipeline read, not the raw file.
 
-## Plain CSS over Tailwind
+## Plain CSS over Tailwind, and an editorial type system over SaaS slop
 
-Clarity matters more than visual flourish, and warns against heavy UI
-libraries. One hand-written stylesheet with CSS variables and a Swiss grid does
-the job with nothing to install. Derived rows are shaded so gasket and bolt sets
-read as computed, not extracted.
+No component library: one hand-written stylesheet with CSS variables, nothing to
+install or audit. The first visual pass was AI slop, though: indigo, gradients, a
+gradient-filled logo, the same shadow on every element, rounded-everything, a
+shimmer progress bar. Rebuilt it around an academic-journal system with
+Elsevier/ScienceDirect as the reference: Source Serif 4 for headings and reading,
+Source Sans 3 for UI chrome, tabular figures in the take-off table, ScienceDirect
+teal for interactive elements, and a single sharp Elsevier-orange rule as the
+accent. Structure comes from hairline rules, not shadowed cards; the one shadow
+left is on the drawing preview, so elevation means something. Motion is one
+staggered page-load, not scattered micro-interactions. Derived rows read as
+italic muted text with an orange tag, so they parse as computed, not extracted.
+Fonts are self-hosted through next/font, so there is no runtime Google
+dependency.
 
 ## Version floors over exact pins
 

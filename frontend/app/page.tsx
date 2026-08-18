@@ -11,17 +11,6 @@ import type { MTOResult } from "./lib/types";
 
 type Phase = "idle" | "uploading" | "processing" | "done" | "error";
 
-function LogoMark() {
-  return (
-    <span className="logo" aria-hidden>
-      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M12 2 3 7v10l9 5 9-5V7l-9-5Z" />
-        <path d="M3 7l9 5 9-5M12 12v10" />
-      </svg>
-    </span>
-  );
-}
-
 export default function Home() {
   const [file, setFile] = useState<File | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
@@ -74,10 +63,9 @@ export default function Home() {
   return (
     <div className="wrap">
       <header className="masthead">
-        <LogoMark />
-        <div className="titles">
+        <div className="brand">
+          <span className="kicker">Piping · material take-off</span>
           <h1>Isometric → MTO</h1>
-          <span className="sub">Piping drawing · automated material take-off</span>
         </div>
         {result && (
           <span className={`status-pill ${live ? "live" : "mock"}`}>
@@ -163,7 +151,7 @@ export default function Home() {
       )}
 
       <footer>
-        Detection + reconciliation pipeline · pipe by length, everything else by count ·
+        Detection and reconciliation pipeline · pipe by length, everything else by count ·
         gaskets and bolt sets derived per flanged joint.
       </footer>
     </div>

@@ -1,0 +1,35 @@
+# One-click deploy of both services on Render's free tier.
+# In Render: New > Blueprint > pick this repo. It reads this file and creates
+# the API and the web app, wired together. No paid plan required.
+#
+# The service names below decide the URLs (https://<name>.onrender.com). If a
+# name is already taken Render appends a suffix; if that happens, update
+# CORS_ORIGINS (api) and NEXT_PUBLIC_API_BASE (web) to the real URLs and redeploy.
+
+services:
+  - type: web
+    name: iso-mto-api
+    runtime: python
+    rootDir: backend
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false                       # add your key in the dashboard (optional; blank = mock)
+      - key: GEMINI_MODEL
+        value: gemini-2.5-flash
+      - key: CORS_ORIGINS
+        value: https://iso-mto-web.onrender.com
+
+  - type: web
+    name: iso-mto-web
+    runtime: node
+    rootDir: frontend
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm run start
+    envVars:
+      - key: NEXT_PUBLIC_API_BASE
+        value: https://iso-mto-api.onrender.com
